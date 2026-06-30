@@ -1,0 +1,36 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.box{
+    padding: 50px;
+    background-color: gray;
+}
+.box h3{
+    font-size: 30px;
+    text-align: center;
+    color: orange;
+}
+.box h3:hover{
+    color: rgb(94, 66, 13);
+    text-decoration: underline;
+}
+.box button{
+    padding: 20px;
+    border: none;
+    color: white;
+    font-weight: bold;
+    background-color: purple;
+}
+.box button:active{
+    background-color: cornflowerblue;
+}
+.box input{
+    padding: 15px;
+    /* border: none; */
+    outline: none;
+}
+.box input:focus{
+    border: 5px solid rgb(116, 116, 250);
+}

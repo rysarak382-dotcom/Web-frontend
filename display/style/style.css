@@ -1,0 +1,42 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.display-block{
+    background-color: rgb(72, 71, 71);
+    color: white;
+    max-width: 400px;
+    height: 10vh;
+}
+.display-inline{
+    background-color: rgb(13, 13, 249);
+    color: rgb(240, 167, 20);
+    font-weight: bold;
+    display: inline;
+}
+.display-none{
+    width: 150px;
+    height: 150px;
+    background-color: blue;
+}
+.display-none h2{
+    display: none;
+}
+.container{
+    width: 100%;
+    height: 100vh;
+    background-color: gray;
+    display: flex;
+    flex-direction: column;
+}
+.container .con-1{
+    width: 50%;
+    height: 50%;
+    background-color: orange;
+}
+.container .con-2{
+    width: 50%;
+    height: 50%;
+    background-color: pink;
+}

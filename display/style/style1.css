@@ -1,0 +1,49 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+}
+header, footer, .Navigation, .Content, .Side_bar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    color: white;
+    background-color: rgb(15, 64, 64);
+}
+body header{
+    width: 100%;
+    height: 27%;
+}
+body main{
+    width: 100%;
+    height: 46%;
+    display: flex;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+body footer{
+    width: 100%;
+    height: 27%;
+}
+body main .Navigation{
+    width: 33%;
+    height: 100%;
+    margin-right: 5px;
+}
+body main .Content{
+    width: 34%;
+    height: 100%;
+    margin-right: 5px;
+}
+body main .Side_bar{
+    width: 33%;
+    height: 100%;
+}

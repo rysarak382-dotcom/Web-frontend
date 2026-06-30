@@ -1,0 +1,636 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playwrite+NZ+Guides&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+:root{
+
+}
+body{
+    width: 100%;
+    height: 150vh;
+    background-color: rgb(245, 235, 235);
+    font-family: "Rubik", sans-serif;
+}
+body header{
+    display: flex;
+    width: 100%;
+    height: 6%;
+    background-color: rgb(214, 210, 210);
+}
+body header .sec1{
+    width: 25%;
+    height: 100%;
+    background-color: rgb(232, 27, 95);
+}
+body header .sec1 .bg{
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+
+    & img{
+        width: 23%;
+        height: 100%;
+        padding-left: 10px;
+    }
+    & span{
+        padding-top: 20px;
+        font-weight: bold;
+        font-size: 15px;
+    }
+    & a{
+        color: rgb(16, 177, 8);
+    }
+}
+body header .sec2{
+    width: 50%;
+    height: 100%;
+    background-color: white;
+}
+body header .sec2 ul{
+    width: 100%;
+    height: 100%;
+    list-style: none;
+    font-size: 15px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    & li{
+        font-size: 15px;
+        font-weight: bold;
+        margin: 0 10px;
+    }
+}
+body header .sec3{
+    width: 25%;
+    height: 100%;
+    background-color: white;
+}
+body header .sec3 .back{
+    width: 100%;
+    height: 100%;
+    & form{
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+    }
+    & input{
+        position: relative;
+        width: 60%;
+        height: 55%;
+        border-radius: 8px;
+        outline: none;
+        padding-left: 10px;
+        border: 1px solid black;
+    }
+    & button{
+        border-radius: 8px;
+        width: 20%;
+        height: 55%;
+        border: none;
+        margin-left: 10px;
+        background-color: rgb(39, 240, 16);
+        font-weight: bold;
+        color: white;
+    }
+    & .fa-solid{
+        position: absolute;
+        right: 130px;
+    }
+}
+body main{
+    width: 100%;
+    height: 100%;
+    /* background-color: palevioletred; */
+}
+body main article{
+    width: 100%;
+    height: 13%;
+    /* background-color: rgb(8, 165, 244); */
+    & h1,p{
+        text-align: center;
+        color: black;
+    }
+    & h1{
+        padding-top: 20px;
+        padding-bottom: 3px;
+        font-size: 40px;
+    }
+    & p{
+        font-size: 20px;
+    }
+}
+body main .bg-card{
+    width: 100%;
+    height: 45%;
+    /* background-color: orange; */
+    display: flex;
+    justify-content: center;
+    & .bg{
+        gap: 5%;
+        display: flex;
+        width: 90%;
+        height: 100%;
+        /* background-color: rgb(35, 244, 35); */
+        & .card-1{
+            width: 30%;
+            height: 95%;
+            border: 1px solid black;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 20px;
+            /* background-color: gold; */
+            box-shadow: 0px 5px 8px rgb(19, 15, 10);
+            & .img{
+                width: 100%;
+                height: 60%;
+                /* background-color: rgb(166, 156, 156); */
+                & img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 10px;
+                }
+            }
+            & .text{
+                width: 100%;
+                height: 40%;
+                padding-top: 5px;
+                /* background-color: rgb(59, 118, 244); */
+                & span{
+                    color: white;
+                    font-weight: 500;
+                    text-shadow: 0px 5px 10px black;
+                }
+                & h2{
+                    font-weight: bold;
+                    font-size: 30px;
+                    padding-top: 5px;
+                    padding-bottom: 15px;
+                }
+                & #star{
+                    color: gold;
+                }
+                & .btn{
+                    width: 100%;
+                    height: 50%;
+                    /* background-color: pink; */
+                    display: flex;
+                    align-items: center;
+                    & .txt{
+                        width: 50%;
+                        height: 100%;
+                        font-size: 30px;
+                        padding-top: 14px;
+                        color: black;
+                        font-weight: bold;
+                    }
+                    & .btn-card{
+                        width: 50%;
+                        height: 100%;
+                        display: flex;
+                        justify-content: flex-end;
+                        align-items: center;
+                        & button{
+                            width: 75%;
+                            height: 50%;
+                            border-radius: 8px;
+                            font-size: 16px;
+                            color: black;
+                            background: white;
+                            border: none;
+                            border: 1px solid black;
+                        }
+
+                    }
+                }
+            }
+        }
+
+    }   & .card-2{
+            width: 30%;
+            height: 95%;
+            border: 1px solid black;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 20px;
+            /* background-color: gold; */
+            box-shadow: 0px 5px 8px rgb(19, 15, 10);
+            & .img{
+                width: 100%;
+                height: 60%;
+                /* background-color: rgb(166, 156, 156); */
+                & img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 10px;
+                }
+            }
+            & .text{
+                width: 100%;
+                height: 40%;
+                padding-top: 5px;
+                /* background-color: rgb(59, 118, 244); */
+                & span{
+                    color: white;
+                    font-weight: 500;
+                    text-shadow: 0px 5px 10px black;
+                }
+                & h2{
+                    font-weight: bold;
+                    font-size: 30px;
+                    padding-top: 5px;
+                    padding-bottom: 15px;
+                }
+                & #star{
+                    color: gold;
+                }
+                & .btn{
+                    width: 100%;
+                    height: 50%;
+                    /* background-color: pink; */
+                    display: flex;
+                    align-items: center;
+                    & .txt{
+                        width: 50%;
+                        height: 100%;
+                        font-size: 30px;
+                        padding-top: 14px;
+                        color: black;
+                        font-weight: bold;
+                    }
+                    & .btn-card{
+                        width: 50%;
+                        height: 100%;
+                        display: flex;
+                        justify-content: flex-end;
+                        align-items: center;
+                        & button{
+                            width: 75%;
+                            height: 50%;
+                            border-radius: 8px;
+                            font-size: 16px;
+                            color: black;
+                            background: white;
+                            border: none;
+                            border: 1px solid black;
+                        }
+
+                    }
+                }
+            }
+        } & .card-3{
+            width: 30%;
+            height: 95%;
+            border: 1px solid black;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 20px;
+            /* background-color: gold; */
+            box-shadow: 0px 5px 8px rgb(19, 15, 10);
+            & .img{
+                width: 100%;
+                height: 60%;
+                /* background-color: rgb(166, 156, 156); */
+                & img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 10px;
+                }
+            }
+            & .text{
+                width: 100%;
+                height: 40%;
+                padding-top: 5px;
+                /* background-color: rgb(59, 118, 244); */
+                & span{
+                    color: white;
+                    font-weight: 500;
+                    text-shadow: 0px 5px 10px black;
+                }
+                & h2{
+                    font-weight: bold;
+                    font-size: 30px;
+                    padding-top: 5px;
+                    padding-bottom: 15px;
+                }
+                & #star{
+                    color: gold;
+                }
+                & .btn{
+                    width: 100%;
+                    height: 50%;
+                    /* background-color: pink; */
+                    display: flex;
+                    align-items: center;
+                    & .txt{
+                        width: 50%;
+                        height: 100%;
+                        font-size: 30px;
+                        padding-top: 14px;
+                        color: black;
+                        font-weight: bold;
+                    }
+                    & .btn-card{
+                        width: 50%;
+                        height: 100%;
+                        display: flex;
+                        justify-content: flex-end;
+                        align-items: center;
+                        & button{
+                            width: 75%;
+                            height: 50%;
+                            border-radius: 8px;
+                            font-size: 16px;
+                            color: black;
+                            background: white;
+                            border: none;
+                            border: 1px solid black;
+                        }
+
+                    }
+                }
+            }
+        }
+}body main .bg-card-1{
+    width: 100%;
+    height: 45%;
+    /* background-color: yellow; */
+    display: flex;
+    justify-content: center;
+    & .bg{
+        gap: 5%;
+        display: flex;
+        width: 90%;
+        height: 100%;
+        /* background-color: rgb(35, 244, 35); */
+        & .card-1{
+            width: 30%;
+            height: 90%;
+            border: 1px solid black;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 20px;
+            /* background-color: gold; */
+            box-shadow: 0px 5px 8px rgb(19, 15, 10);
+            & .img{
+                width: 100%;
+                height: 60%;
+                /* background-color: rgb(166, 156, 156); */
+                & img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 10px;
+                }
+            }
+            & .text{
+                width: 100%;
+                height: 40%;
+                padding-top: 5px;
+                /* background-color: rgb(59, 118, 244); */
+                & span{
+                    color: white;
+                    font-weight: 500;
+                    text-shadow: 0px 5px 10px black;
+                }
+                & h2{
+                    font-weight: bold;
+                    font-size: 30px;
+                    padding-top: 5px;
+                    padding-bottom: 15px;
+                }
+                & #star{
+                    color: gold;
+                }
+                & .btn{
+                    width: 100%;
+                    height: 50%;
+                    /* background-color: pink; */
+                    display: flex;
+                    align-items: center;
+                    & .txt{
+                        width: 50%;
+                        height: 100%;
+                        font-size: 30px;
+                        padding-top: 14px;
+                        color: black;
+                        font-weight: bold;
+                    }
+                    & .btn-card{
+                        width: 50%;
+                        height: 100%;
+                        display: flex;
+                        justify-content: flex-end;
+                        align-items: center;
+                        & button{
+                            width: 75%;
+                            height: 50%;
+                            border-radius: 8px;
+                            font-size: 16px;
+                            color: black;
+                            background: white;
+                            border: none;
+                            border: 1px solid black;
+                        }
+
+                    }
+                }
+            }
+        }
+
+    }   & .card-2{
+            width: 30%;
+            height: 90%;
+            border: 1px solid black;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 20px;
+            /* background-color: gold; */
+            box-shadow: 0px 5px 8px rgb(19, 15, 10);
+            & .img{
+                width: 100%;
+                height: 60%;
+                /* background-color: rgb(166, 156, 156); */
+                & img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 10px;
+                }
+            }
+            & .text{
+                width: 100%;
+                height: 40%;
+                padding-top: 5px;
+                /* background-color: rgb(59, 118, 244); */
+                & span{
+                    color: white;
+                    font-weight: 500;
+                    text-shadow: 0px 5px 10px black;
+                }
+                & h2{
+                    font-weight: bold;
+                    font-size: 30px;
+                    padding-top: 5px;
+                    padding-bottom: 15px;
+                }
+                & #star{
+                    color: gold;
+                }
+                & .btn{
+                    width: 100%;
+                    height: 50%;
+                    /* background-color: pink; */
+                    display: flex;
+                    align-items: center;
+                    & .txt{
+                        width: 50%;
+                        height: 100%;
+                        font-size: 30px;
+                        padding-top: 14px;
+                        color: black;
+                        font-weight: bold;
+                    }
+                    & .btn-card{
+                        width: 50%;
+                        height: 100%;
+                        display: flex;
+                        justify-content: flex-end;
+                        align-items: center;
+                        & button{
+                            width: 75%;
+                            height: 50%;
+                            border-radius: 8px;
+                            font-size: 16px;
+                            color: black;
+                            background: white;
+                            border: none;
+                            border: 1px solid black;
+                        }
+
+                    }
+                }
+            }
+        } & .card-3{
+            width: 30%;
+            height: 90%;
+            border: 1px solid black;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 20px;
+            /* background-color: gold; */
+            box-shadow: 0px 5px 8px rgb(19, 15, 10);
+            & .img{
+                width: 100%;
+                height: 60%;
+                /* background-color: rgb(166, 156, 156); */
+                & img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 10px;
+                }
+            }
+            & .text{
+                width: 100%;
+                height: 40%;
+                padding-top: 5px;
+                /* background-color: rgb(59, 118, 244); */
+                & span{
+                    color: white;
+                    font-weight: 500;
+                    text-shadow: 0px 5px 10px black;
+                }
+                & h2{
+                    font-weight: bold;
+                    font-size: 30px;
+                    padding-top: 5px;
+                    padding-bottom: 15px;
+                }
+                & #star{
+                    color: gold;
+                }
+                & .btn{
+                    width: 100%;
+                    height: 50%;
+                    /* background-color: pink; */
+                    display: flex;
+                    align-items: center;
+                    & .txt{
+                        width: 50%;
+                        height: 100%;
+                        font-size: 30px;
+                        padding-top: 14px;
+                        color: black;
+                        font-weight: bold;
+                    }
+                    & .btn-card{
+                        width: 50%;
+                        height: 100%;
+                        display: flex;
+                        justify-content: flex-end;
+                        align-items: center;
+                        & button{
+                            width: 75%;
+                            height: 50%;
+                            border-radius: 8px;
+                            font-size: 16px;
+                            color: black;
+                            background: white;
+                            border: none;
+                            border: 1px solid black;
+                        }
+
+                    }
+                }
+            }
+        }
+}
+/* body footer{
+    width: 100%;
+    height: 40%;
+    background-color: rgb(22, 249, 22);
+}
+body footer .ftr-1{
+    width: 100%;
+    height: 85%;
+    background-color: black;
+    justify-content: center;
+    display: flex;
+    & .bg1{
+        width: 90%;
+        height: 100%;
+        background-color: aqua;
+        display: flex;
+      & .z1{
+        width: 20%;
+        height: 100%;
+        background-color: rgb(179, 241, 10);
+        padding-top: 40px;
+        & h3{
+            text-align: center;
+        }
+      }
+    }
+    & .bg2{
+        width: 90%;
+        height: 100%;
+        background-color: black;
+        & .z2{
+            width: 20%;
+            height: 100%;
+            background-color: black;
+        }
+    }
+} */
+
+

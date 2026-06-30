@@ -1,0 +1,51 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.hero-section{
+    width: 100vw;
+    height: 100vh;
+    /* background-color */
+    /* background-color: black; */
+    background-image: url(https://c4.wallpaperflare.com/wallpaper/624/197/78/sun-wukong-monkey-king-fantasy-art-fabric-wallpaper-preview.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    padding-top: 30vh;
+    background-attachment: fixed;
+}
+.content-section{
+    width: 90%; /* size mobile*/
+    max-width: 550px;/* size screen pc */
+    height: 45%;
+    background-color: rgba(14, 14, 241, 0.404);
+    margin: 0 auto;
+    text-align: center;
+    border-radius: 10px;
+}
+.content-section h1{
+    color: rgb(90, 6, 132);
+    font-weight: bold;
+    padding: 1px 0px 10px 0px;
+    font-size: 40px;
+}
+.content-section p{
+    font-size: 20px;
+    color: white;
+}
+.content-section button{
+    padding: 5px;
+    border: none;
+    border-radius: 30px;
+    margin-top: 7px;
+    color: rgb(90, 6, 132);
+    font-weight: bold;
+    font-size: 16px;
+    background-color: rgb(6, 155, 155);
+}
+.hero-content{
+    width: 100vw;
+    height: 100vh;
+    background-color: cornflowerblue;
+}

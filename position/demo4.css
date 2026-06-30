@@ -1,0 +1,86 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.box{
+    width: 100vw;
+    height: 70vh;
+    padding: 50px;
+}
+.box-header{
+    width: 350px;
+    height: 350px;
+    background-color: rgb(121, 116, 112);
+    margin-left: 700px;
+    border-radius: 30px;
+    box-shadow: 5px 5px 5px rgb(8, 23, 8);
+}
+.header{
+    background-color: rgb(15, 25, 96);
+    position: relative;
+    height: 120px;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+}
+.box .box-header .header img{
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    left: 100px;
+    top: 20px;
+    border-radius: 50%;
+    border: 5px solid rgb(72, 67, 85);
+}
+.box .box-header .header .text{
+    position: absolute;
+    text-align: center;
+    top: 170px;
+    margin-left: 75px;
+}
+.box .box-header .header .p{
+    position: absolute;
+    text-align: center;
+    top: 210px;
+    margin-left: 120px;
+}
+.box .box-header .header .logo img{
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    top: 240px;
+    left: 150px;
+    border: none;
+}
+.box .box-header .header .logo1 img{
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    top: 240px;
+    left: 170px;
+    border: none;
+    color: red;
+}
+.box .box-header .header .logo2 img{
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    top: 240px;
+    left: 190px;
+    border: none;
+}
+.box .box-header button{
+    background-color: rgb(20, 29, 130);
+    color: rgb(122, 122, 174);
+    box-shadow: 5px 5px 5px rgb(28, 28, 62);
+    position: absolute;
+    top: 280px;
+    margin-left: 150px;
+    width: 60px;
+    border: none;
+    font-size: 14px;
+    border-radius: 5px;
+}
+.box .box-header button:active{
+    background-color: rgb(23, 23, 141);
+}
