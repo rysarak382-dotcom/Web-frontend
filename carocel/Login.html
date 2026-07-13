@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  body {
+    background-color: #0d0d0f;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .login-modal {
+    background-color: #1c1c1f;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    max-width: 480px;
+    margin: 4rem auto;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+
+  .btn-close-custom {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    background-color: #fff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #000;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .btn-close-custom:hover {
+    background-color: #f4c05c;
+    transform: scale(1.08);
+  }
+
+  .btn-close-custom:active {
+    transform: scale(0.95);
+  }
+
+  .login-modal h2 {
+    color: #fff;
+    font-weight: 800;
+    margin-bottom: 2rem;
+  }
+
+  .form-label {
+    color: #9a9a9f;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .form-control {
+    background-color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+  }
+
+  .form-control:focus {
+    box-shadow: 0 0 0 3px rgba(255, 200, 90, 0.4);
+  }
+
+  .form-check-input {
+    background-color: #3a7cf0;
+    border-color: #3a7cf0;
+  }
+
+  .form-check-label {
+    color: #fff;
+  }
+
+  .link-gold {
+    color: #f4c05c;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .link-gold:hover {
+    color: #f7d187;
+    text-decoration: underline;
+  }
+
+  .btn-login {
+    background-color: #f4c05c;
+    border: none;
+    color: #000;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    padding: 0.8rem;
+  }
+
+  .btn-login:hover {
+    background-color: #f7d187;
+    color: #000;
+  }
+
+  .bottom-text {
+    color: #cfcfcf;
+    font-size: 0.95rem;
+  }
+
+  /* លាក់ modal ដយ animation ស្រាល */
+  .login-modal.d-none-fade {
+    opacity: 0;
+    transform: translateY(-15px);
+    pointer-events: none;
+  }
+
+  .login-modal {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="login-modal" id="loginModal">
+  <a href="Littleboy.html"><button type="button" class="btn-close-custom" id="closeBtn">
+    <i class="fa-solid fa-xmark"></i>
+  </button></a>
+
+  <h2>Welcome back!</h2>
+
+  <form>
+    <div class="mb-4">
+      <label class="form-label">EMAIL ADDRESS</label>
+      <input type="email" class="form-control" placeholder="Name@email.com">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">PASSWORD</label>
+      <input type="password" class="form-control" placeholder="Password">
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+        <label class="form-check-label" for="rememberMe">
+          Remember me
+        </label>
+      </div>
+      <a href="#" class="link-gold">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="btn btn-login w-100 mb-4">Login</button>
+
+    <p class="text-center bottom-text mb-0">
+      Don't have an account?
+      <a href="#" class="link-gold">Register</a>
+      or
+      <a href="#" class="link-gold">Verify</a>
+    </p>
+  </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+  const closeBtn = document.getElementById('closeBtn');
+  const loginModal = document.getElementById('loginModal');
+
+  closeBtn.addEventListener('click', function () {
+    // លាក់ modal ដោយមាន animation ស្រាល
+    loginModal.classList.add('d-none-fade');
+
+    // ត្រឡប់ក្រោយវិញ (history back) បើមាន page មុន
+    setTimeout(function () {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        loginModal.style.display = 'none';
+      }
+    }, 200);
+  });
+</script>
+</body>
+</html>

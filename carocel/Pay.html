@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Payment</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #4a2545);
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 30px 20px;
+  }
+
+  .payment-card {
+    background: rgba(15, 15, 25, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 22px;
+    padding: 36px;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .payment-title {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+  }
+
+  .row-main {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+
+  .left-col {
+    flex: 1 1 380px;
+    min-width: 300px;
+  }
+
+  .movie-poster-wrap {
+    width: 100%;
+    height: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    position: relative;
+    background: linear-gradient(135deg, #2c2c54, #3d3d7a);
+  }
+
+  .movie-poster-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .poster-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 2.5rem;
+  }
+
+  .movie-name-title {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    word-break: break-word;
+  }
+
+  .coming-soon {
+    color: #ff9f4a;
+    font-weight: 600;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+  }
+
+  .movie-desc {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .right-col {
+    flex: 1 1 300px;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-label {
+    color: #f0e6d2;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .form-control {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .form-control::placeholder { color: rgba(255,255,255,0.4); }
+
+  .form-control:focus {
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(255,193,7,0.35);
+    border-color: #ffc107;
+  }
+
+  .form-control.is-invalid { border-color: #ff5c5c; }
+  .invalid-feedback { color: #ff8b8b; }
+
+  .form-control[readonly] {
+    background: rgba(0,0,0,0.3);
+    color: #ffc107;
+    font-weight: 700;
+    cursor: not-allowed;
+  }
+
+  .btn-pay {
+    background: linear-gradient(135deg, #ffc107, #ff9f1c);
+    border: none;
+    color: #241a00;
+    font-weight: 700;
+    border-radius: 50px;
+    padding: 14px;
+    width: 100%;
+    font-size: 1.05rem;
+    transition: 0.25s ease;
+  }
+
+  .btn-pay:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255,193,7,0.4);
+  }
+
+  .btn-pay:disabled { opacity: 0.75; cursor: not-allowed; }
+
+  .btn-back {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    border-radius: 50px;
+    padding: 12px;
+    width: 100%;
+    font-weight: 600;
+    margin-top: 14px;
+    transition: 0.2s ease;
+  }
+
+  .btn-back:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  .success-box {
+    display: none;
+    text-align: center;
+    color: #7CFC9C;
+    font-weight: 600;
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+
+  .success-box.show { display: block; animation: fadeIn 0.4s ease; }
+
+  .choice-buttons {
+    display: none;
+    gap: 12px;
+  }
+
+  .choice-buttons.show { display: flex; animation: fadeIn 0.4s ease; }
+
+  .btn-watch-now {
+    background: linear-gradient(135deg, #28c76f, #20a45a);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 50px;
+    padding: 12px;
+    flex: 1;
+    transition: 0.2s ease;
+  }
+
+  .btn-watch-now:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(40,199,111,0.4);
+    color: #fff;
+  }
+
+  .btn-not-yet {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 12px;
+    flex: 1;
+    transition: 0.2s ease;
+  }
+
+  .btn-not-yet:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .row-gap { row-gap: 18px; }
+
+  @media (max-width: 767px) {
+    .row-main { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="payment-card">
+  <div class="payment-title">Movie Payment</div>
+
+  <div class="row-main">
+
+    <!-- ===== LEFT: Poster + Info ===== -->
+    <div class="left-col">
+      <div class="movie-poster-wrap" id="posterWrap">
+        <img src="https://images7.alphacoders.com/906/thumb-1920-906918.jpg" alt="">
+      </div>
+
+      <div class="movie-name-title" id="movieNameTitle">Avatar (2009 Film)</div>
+      <div class="coming-soon" id="comingSoonText">Coming Soon: 14 July 2026</div>
+      <div class="movie-desc" id="movieDescText">"Avatar" is a groundbreaking science fiction film released in 2009, directed by James Cameron, known for his previous blockbuster "Titanic." Set in the near future, the story revolves around Jake Sully, a disabled war veteran who is sent to the alien world of Pandora to help a corporation mine its valuable resources.</div>
+    </div>
+
+    <!-- ===== RIGHT: Payment Form ===== -->
+    <div class="right-col">
+      <form id="paymentForm">
+        <div class="mb-3">
+          <label for="movieName" class="form-label">Name of Movies</label>
+          <!-- Plain editable text field. Pre-filled with value below,
+               but you can freely type/edit it anytime. -->
+          <input type="text" class="form-control" id="movieName" placeholder="Type Of Your Movies" value="Avatar (2009 Film)">
+          <div class="invalid-feedback" id="movieNameError">សូមបញ្ចូលឈ្មោះរឿងសិន (Please enter a movie name)</div>
+        </div>
+
+        <div class="row row-gap mb-4">
+          <div class="col-6">
+            <label for="userPrice" class="form-label">Price ($)</label>
+            <input type="text" class="form-control" id="userPrice" value="4.99" readonly>
+          </div>
+          <div class="col-6">
+            <label for="mainPrice" class="form-label">Main Price ($)</label>
+            <input type="text" class="form-control" id="mainPrice" value="4.99" readonly>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-pay" id="payBtn">
+          <span id="payBtnText">Complete Payment</span>
+          <span class="spinner-border spinner-border-sm d-none" id="paySpinner" role="status" aria-hidden="true"></span>
+        </button>
+
+        <div class="success-box" id="successBox">✅ Payment Successful! Enjoy watching <span id="successMovie"></span></div>
+
+        <div class="choice-buttons" id="choiceButtons">
+          <a href="Pay.html"><button type="button" class="btn-watch-now" id="watchNowBtn">▶ Watch Now</button></a>
+          <button type="button" class="btn-not-yet" id="notYetBtn">Not Yet</button>
+        </div>
+
+        <a href="1Detail.html"><button type="button" class="btn btn-back mt-3" id="backBtn">Back</button></a>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const movieInput   = document.getElementById('movieName');
+  const userPrice    = document.getElementById('userPrice');
+  const mainPrice    = document.getElementById('mainPrice');
+  const payBtn       = document.getElementById('payBtn');
+  const payBtnText   = document.getElementById('payBtnText');
+  const paySpinner   = document.getElementById('paySpinner');
+  const successBox   = document.getElementById('successBox');
+  const successMovie = document.getElementById('successMovie');
+  const choiceButtons= document.getElementById('choiceButtons');
+  const backBtn      = document.getElementById('backBtn');
+  const watchNowBtn  = document.getElementById('watchNowBtn');
+  const notYetBtn    = document.getElementById('notYetBtn');
+  const movieNameTitle = document.getElementById('movieNameTitle');
+  const form         = document.getElementById('paymentForm');
+
+  /* -----------------------------------------------------------
+     1) EDITABLE AT ANY TIME
+     Every keystroke in "Name of Movies":
+       - clears any red error state
+       - updates the left-side title live
+     Nothing here ever disables or blocks the input.
+     ----------------------------------------------------------- */
+  movieInput.addEventListener('input', () => {
+    movieInput.classList.remove('is-invalid');
+    const val = movieInput.value.trim();
+    movieNameTitle.textContent = val !== '' ? val : '—';
+  });
+
+  /* -----------------------------------------------------------
+     2) COMPLETE PAYMENT reads the CURRENT value of the input
+     at the moment of submit — so whatever you just typed/edited
+     is exactly what gets used. No stale data, no mismatch.
+     ----------------------------------------------------------- */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const typedName = movieInput.value.trim(); // <-- always the latest text
+
+    if (typedName === '') {
+      movieInput.classList.add('is-invalid');
+      movieInput.focus();
+      return;
+    }
+
+    payBtn.disabled = true;
+    payBtnText.textContent = 'Processing...';
+    paySpinner.classList.remove('d-none');
+    successBox.classList.remove('show');
+    choiceButtons.classList.remove('show');
+    backBtn.classList.add('d-none');
+
+    setTimeout(() => {
+      paySpinner.classList.add('d-none');
+      payBtnText.textContent = 'Payment Complete';
+      payBtn.classList.add('d-none');
+
+      successMovie.textContent = typedName; // uses the edited text
+      successBox.classList.add('show');
+      choiceButtons.classList.add('show');
+    }, 1200);
+  });
+
+  watchNowBtn.addEventListener('click', () => {
+    alert('▶ កំពុងចាក់បញ្ចាំង៖ ' + movieInput.value.trim());
+  });
+
+  notYetBtn.addEventListener('click', () => {
+    successBox.classList.remove('show');
+    choiceButtons.classList.remove('show');
+
+    payBtn.classList.remove('d-none');
+    payBtn.disabled = false;
+    payBtnText.textContent = 'Complete Payment';
+
+    backBtn.classList.remove('d-none');
+  });
+
+  backBtn.addEventListener('click', () => {
+    successBox.classList.remove('show');
+    choiceButtons.classList.remove('show');
+
+    payBtn.classList.remove('d-none');
+    payBtn.disabled = false;
+    payBtnText.textContent = 'Complete Payment';
+  });
+</script>
+
+</body>
+</html>
